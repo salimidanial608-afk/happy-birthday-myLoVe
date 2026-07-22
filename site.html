@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Negar</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#090010;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.birthday-text{
+    position:absolute;
+    top:8%;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    z-index:9999;
+    animation:fadeIn 2s ease;
+}
+
+.birthday-text span{
+    display:block;
+}
+
+.line1{
+    font-size:70px;
+    font-weight:bold;
+    background:linear-gradient(90deg,#fff,#ff8ac6,#fff);
+    background-size:300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 5s linear infinite;
+}
+
+.line2{
+    margin-top:15px;
+    font-size:42px;
+    color:#ffd6ec;
+    animation:pulse 2s infinite;
+}
+
+.line3{
+    margin-top:15px;
+    font-size:34px;
+    color:white;
+    text-shadow:0 0 10px hotpink,0 0 25px deeppink;
+    animation:float 4s ease-in-out infinite;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+}
+
+@keyframes shine{
+0%{background-position:0%;}
+100%{background-position:300%;}
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translate(-50%,-40px);}
+to{opacity:1;transform:translate(-50%,0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="birthday-text">
+    <span class="line1">Happy Birthday</span>
+    <span class="line2">My Love ❤️</span>
+    <span class="line3">♡ Negar ♡</span>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+
+resize();
+window.onresize=resize;
+
+const hearts=[];
+
+for(let i=0;i<120;i++){
+hearts.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:10+Math.random()*20,
+speed:1+Math.random()*2
+});
+}
+
+function drawHeart(x,y,s){
+ctx.save();
+ctx.translate(x,y);
+ctx.fillStyle="rgba(255,105,180,.8)";
+ctx.beginPath();
+ctx.moveTo(0,0);
+ctx.bezierCurveTo(-s,-s,-2*s,s,0,2*s);
+ctx.bezierCurveTo(2*s,s,s,-s,0,0);
+ctx.fill();
+ctx.restore();
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+hearts.forEach(h=>{
+
+drawHeart(h.x,h.y,h.size/8);
+
+h.y+=h.speed;
+
+if(h.y>canvas.height+20){
+h.y=-20;
+h.x=Math.random()*canvas.width;
+}
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
